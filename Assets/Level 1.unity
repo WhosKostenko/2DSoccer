@@ -369,6 +369,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor
       objectReference: {fileID: 0}
+    - target: {fileID: 1465372694893752008, guid: 468d2a411637e6b48b980f8037618ded, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 2777178944400385189, guid: 468d2a411637e6b48b980f8037618ded, type: 3}
       propertyPath: m_LocalScale.x
       value: 28.4383
@@ -725,6 +729,10 @@ PrefabInstance:
       propertyPath: speed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 209992315552707226, guid: fe33efbec3fa28147bbd62de7e33b4d0, type: 3}
+      propertyPath: jumpSpeed
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 262273499379814318, guid: fe33efbec3fa28147bbd62de7e33b4d0, type: 3}
       propertyPath: m_Constraints
       value: 4
@@ -781,6 +789,14 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
+    - target: {fileID: 5095357314311060686, guid: fe33efbec3fa28147bbd62de7e33b4d0, type: 3}
+      propertyPath: m_DefaultActionMap
+      value: df70fa95-8a34-4494-b137-73ab6b9c7d37
+      objectReference: {fileID: 0}
+    - target: {fileID: 5095357314311060686, guid: fe33efbec3fa28147bbd62de7e33b4d0, type: 3}
+      propertyPath: m_DefaultControlScheme
+      value: Keyboard&Mouse
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -789,6 +805,23 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 987355488}
   m_SourcePrefab: {fileID: 100100000, guid: fe33efbec3fa28147bbd62de7e33b4d0, type: 3}
+--- !u!1 &987355487 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2782489640985709686, guid: fe33efbec3fa28147bbd62de7e33b4d0, type: 3}
+  m_PrefabInstance: {fileID: 987355486}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &987355488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987355487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e3de6aad4686944289850b95fe5195c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1063677339
 GameObject:
   m_ObjectHideFlags: 0
@@ -927,23 +960,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!1 &987355487 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2782489640985709686, guid: fe33efbec3fa28147bbd62de7e33b4d0, type: 3}
-  m_PrefabInstance: {fileID: 987355486}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &987355488
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 987355487}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e3de6aad4686944289850b95fe5195c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1 &1283266066
 GameObject:
   m_ObjectHideFlags: 0

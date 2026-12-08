@@ -1,123 +1,95 @@
-using UnityEngine;
 
+using UnityEngine;
 using UnityEngine.InputSystem;
 
-// The class has the public keyword.
-
-public class NewBehaviourScript : MonoBehaviour
-
+public class PlayerScript : MonoBehaviour
 {
-
-    // Using the public keyword allows us to edit it in Unity editor.
-
-    // We will not define a value here.
-
-    // Instead, we we adjust the value in the Unity editor.
+    Rigidbody2D rb;
+    PlayerInput pi;
 
     public float speed;
-
-    // The xMovementAmount property is private.
-
-    // It can be accessed inside this class but not in the Unity editor.
+    public float jumpSpeed;
 
     float xMovementAmount;
+    //float yMovementAmount;
 
-    // The yPosition property is private.
-
-    // It can be accessed inside this class but not in the Unity editor.
-
-    float yMovementAmount;
+    // Detect whether the player is touching the ground.
+    bool onGround = false;
 
     void Start()
-
     {
         transform.SetParent(null);
         DontDestroyOnLoad(gameObject);
 
+        rb = GetComponent<Rigidbody2D>();
+        pi = GetComponent<PlayerInput>();
     }
 
     void Update()
-
     {
+        // Access the Move input action.
+        InputAction move = pi.actions["Move"];
 
-        // Access the PlayerInput component.
-
-        PlayerInput playerInput = GetComponent<PlayerInput>();
-
-        // Access the input action map directly based on its name, Move.
-
-        InputAction move = playerInput.actions["Move"];
-
-        // Read the type of data we expect from the input action.
-
+        // Read movement input.
         Vector2 movementAmount = move.ReadValue<Vector2>();
 
-        // Update the class property xMovementAmount.
-
         xMovementAmount = movementAmount.x * (speed * Time.deltaTime);
+        /*yMovementAmount = movementAmount.y * (speed * Time.deltaTime);
+        */
+        // Move the player horizontally while preserving jump/fall velocity.
+        rb.linearVelocity = new Vector2(movementAmount.x * speed, rb.linearVelocity.y);
 
-        // Update the class property yMovementAmount.
-
-        yMovementAmount = movementAmount.y * (speed * Time.deltaTime);
-
-        // Is a "hold" happening? (Is a button being pressed but not released?)
-
+        // Check whether movement input is being held.
         if (move.IsPressed() == true)
-
         {
-
-            // Make a copy of the current position.
-
             Vector2 position = transform.position;
 
-            // Update the copy's position.x based on amount, speed, and time.
-
             position.x = position.x + xMovementAmount;
-
-            // Update the copy's position.y based on amount, speed, and time.
-
-            position.y = position.y + yMovementAmount;
-
-            // Update the transform with the new position.
-
+            /*position.y = position.y + yMovementAmount;
+            */
             transform.position = position;
-
         }
-
     }
 
-    // The OnMove() method will be run when a button is pressed and released.
-
-    // Because we are accessing PlayerInput as part of Update(),
-
-    //  we do not need to access it within OnMove() itself.
-
-    //
-
-    // Update() runs every frame, which will update faster than we can press
-
-    //  a button.
-
+    // Movement input callback.
     void OnMove()
-
     {
-
-        // Make a copy of the current position.
-
         Vector2 position = transform.position;
 
-        // Update the copy's position.x based on amount, speed, and time.
-
         position.x = position.x + xMovementAmount;
-
-        // Update the copy's position.y based on amount, speed, and time.
-
-        position.y = position.y + yMovementAmount;
-
-        // Update the transform with the new position.
-
+        /*position.y = position.y + yMovementAmount;
+        */
         transform.position = position;
-
     }
 
+    // Detect when the player touches the ground.
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        GameObject go = collision.gameObject;
+
+        if (go.CompareTag("Ground"))
+        {
+            onGround = true;
+        }
+    }
+
+    // Detect when the player leaves the ground.
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        GameObject go = collision.gameObject;
+
+        if (go.CompareTag("Ground"))
+        {
+            onGround = false;
+        }
+    }
+
+    // Jump when the player is on the ground.
+    void OnJump()
+    {
+        if (onGround == true)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpSpeed);
+        }
+    }
 }
