@@ -31,6 +31,8 @@ public class NewBehaviourScript : MonoBehaviour
     void Start()
 
     {
+        transform.SetParent(null);
+        DontDestroyOnLoad(gameObject);
 
     }
 
