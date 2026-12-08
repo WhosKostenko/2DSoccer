@@ -1,25 +1,19 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class Teleport : MonoBehaviour
 {
     public int levelToLoad;
-    void Start(){
 
-    }
-
-    void Update()
-    {
-
-    }
-
+    private bool isLoading = false;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        SceneManager.LoadScene(levelToLoad);
-
+        if (other.CompareTag("SoccerBall") && !isLoading)
+        {
+            isLoading = true;
+            SceneManager.LoadScene(levelToLoad);
+        }
     }
-
 }
-
-
